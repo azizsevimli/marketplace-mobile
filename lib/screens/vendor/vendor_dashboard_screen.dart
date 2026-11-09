@@ -113,7 +113,7 @@ class _VendorDashboardScreenState extends State<VendorDashboardScreen> {
           ),
         ],
       ),
-      drawer: VendorMenuDrawer(),
+      drawer: _storeId != null ? VendorMenuDrawer(storeId: _storeId!) : null,
       body: _buildBody(),
     );
   }
@@ -191,7 +191,7 @@ class _VendorDashboardScreenState extends State<VendorDashboardScreen> {
                     (title: 'Reddedildi', value: _stats!.productStats.rejected),
                   ],
                   buttonTitle: 'Ürünler',
-                  onPressed: () => context.push('/'),
+                  onPressed: () => context.push('/vendor/products/$_storeId'),
                 ),
                 Card(
                   child: ListTile(

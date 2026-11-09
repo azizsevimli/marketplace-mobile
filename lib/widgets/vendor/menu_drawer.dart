@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class VendorMenuDrawer extends StatelessWidget {
-  VendorMenuDrawer({super.key});
+  final String storeId;
 
-  final List<({String title, String route})> _menuList = [
-    (title: 'Ürünler', route: '/'),
+  const VendorMenuDrawer({super.key, required this.storeId});
+
+  List<({String title, String route})> get _menuList => [
+    (title: 'Ürünler', route: '/vendor/products/$storeId'),
   ];
 
   @override

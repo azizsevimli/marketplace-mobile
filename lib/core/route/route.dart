@@ -18,6 +18,7 @@ import '../../screens/admin/admin_dashboard_screen.dart';
 import '../../screens/admin/admin_users_screen.dart';
 import '../../screens/vendor/vendor_dashboard_screen.dart';
 import '../../screens/home_screen.dart';
+import '../../screens/vendor/vendor_products_screen.dart';
 
 class AppRoute {
   static final GoRouter routes = GoRouter(
@@ -32,6 +33,13 @@ class AppRoute {
       GoRoute(
         path: '/vendor/dashboard',
         builder: (context, state) => const VendorDashboardScreen(),
+      ),
+      GoRoute(
+        path: '/vendor/products/:storeId',
+        builder: (context, state) {
+          final String storeId = state.pathParameters['storeId']!;
+          return VendorProductsScreen(storeId: storeId);
+        },
       ),
       GoRoute(
         path: '/admin/dashboard',

@@ -8,6 +8,7 @@ import 'core/network/dio_client.dart';
 import 'core/providers/admin_product_provider.dart';
 import 'core/providers/admin_users_provider.dart';
 import 'core/providers/category_provider.dart';
+import 'core/providers/vendor_products_provider.dart';
 import 'core/route/route.dart';
 import 'core/theme/theme.dart';
 
@@ -21,6 +22,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
         ChangeNotifierProvider(create: (_) => AdminUsersProvider()),
         ChangeNotifierProvider(create: (_) => AdminProductProvider()),
+        ChangeNotifierProvider(create: (_) => VendorProductProvider()),
       ],
       child: const MyApp(),
     ),
