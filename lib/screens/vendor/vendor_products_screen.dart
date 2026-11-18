@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -30,6 +31,7 @@ class _VendorProductsScreenState extends State<VendorProductsScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Ürünler')),
       body: _buildBody(),
+      floatingActionButton: _buildFAB(),
     );
   }
 
@@ -62,13 +64,21 @@ class _VendorProductsScreenState extends State<VendorProductsScreen> {
                   title: Text(product.title),
                   subtitle: Text('Kayıt Tarihi: $date'),
                   trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () {}, // TODO: Ürün sayfasına gidilecek
+                  onTap: () => context.push('/vendor/product/${product.id}'),
                 );
               },
             );
           }
         }
       },
+    );
+  }
+
+  FloatingActionButton _buildFAB() {
+    return FloatingActionButton.extended(
+      onPressed: () {},
+      icon: const Icon(Icons.add_rounded),
+      label: const Text('Yeni Ürün'), // TODO: Ürün ekleme ekranı yapılacak
     );
   }
 }

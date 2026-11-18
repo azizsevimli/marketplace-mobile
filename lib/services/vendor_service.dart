@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../core/network/dio_client.dart';
 import '../core/utils/result.dart';
+import '../models/category_model.dart';
 import '../models/product_model.dart';
 import '../models/vendor_stats_model.dart';
 
@@ -57,6 +58,144 @@ class VendorService {
             .toList();
 
         return Result.ok(products);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<ProductModel>> getProductDetail(String id) async {
+    try {
+      final response = await _dio.get('/vendor/product/$id', options: _auth);
+
+      if (response.data['success']) {
+        final ProductModel product = ProductModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<List<CategoryModel>>> getCategoriesWithSub() async {
+    try {
+      final response = await _dio.get('/vendor/categories', options: _auth);
+
+      if (response.data['success']) {
+        final List<dynamic> responseList = response.data['categories'];
+
+        final List<CategoryModel> categories = responseList
+            .map((i) => CategoryModel.fromJson(Map<String, dynamic>.from(i)))
+            .toList();
+
+        return Result.ok(categories);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<ProductModel>> updateProductInfo({
+    required String id,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        '/product/detail/$id',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final ProductModel product = ProductModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<ProductModel>> updateProductCategory({
+    required String id,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        '/product/category/$id',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final ProductModel product = ProductModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<ProductModel>> updateProductStock({
+    required String id,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        '/product/stock/$id',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final ProductModel product = ProductModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<ProductModel>> updateProductPrice({
+    required String id,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        '/product/price/$id',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final ProductModel product = ProductModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
       } else {
         return Result.error(Exception('Hatalı sonuç'));
       }

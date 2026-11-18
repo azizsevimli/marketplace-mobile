@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:marketplace_mobile/screens/admin/product_detail_screen.dart';
+import 'package:marketplace_mobile/screens/vendor/product_detail_screen.dart';
 
 import '../../screens/admin/admin_admins_screen.dart';
 import '../../screens/admin/admin_categories_screen.dart';
@@ -39,6 +40,13 @@ class AppRoute {
         builder: (context, state) {
           final String storeId = state.pathParameters['storeId']!;
           return VendorProductsScreen(storeId: storeId);
+        },
+      ),
+      GoRoute(
+        path: '/vendor/product/:id',
+        builder: (context, state) {
+          final String id = state.pathParameters['id']!;
+          return VendorProductDetailScreen(id: id);
         },
       ),
       GoRoute(
