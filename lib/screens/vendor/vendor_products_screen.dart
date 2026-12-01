@@ -21,6 +21,7 @@ class _VendorProductsScreenState extends State<VendorProductsScreen> {
   @override
   void initState() {
     super.initState();
+    debugPrint(storeId);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<VendorProductProvider>().fetchProducts(storeId);
     });
@@ -64,7 +65,10 @@ class _VendorProductsScreenState extends State<VendorProductsScreen> {
                   title: Text(product.title),
                   subtitle: Text('Kayıt Tarihi: $date'),
                   trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () => context.push('/vendor/product/${product.id}'),
+                  onTap: () => context.push(
+                    '/vendor/product/${product.id}',
+                    extra: {'storeId': storeId},
+                  ),
                 );
               },
             );
@@ -76,9 +80,10 @@ class _VendorProductsScreenState extends State<VendorProductsScreen> {
 
   FloatingActionButton _buildFAB() {
     return FloatingActionButton.extended(
-      onPressed: () {},
+      onPressed: () =>
+          context.push('/vendor/product/new', extra: {'storeId': storeId}),
       icon: const Icon(Icons.add_rounded),
-      label: const Text('Yeni Ürün'), // TODO: Ürün ekleme ekranı yapılacak
+      label: const Text('Yeni Ürün'),
     );
   }
 }

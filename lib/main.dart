@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/network/dio_client.dart';
 import 'core/providers/admin_product_provider.dart';
@@ -15,6 +16,11 @@ import 'core/theme/theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('tr_TR', null);
+
+  await Supabase.initialize(
+    url: 'https://awzbjalubepjjecletja.supabase.co',
+    publishableKey: 'sb_publishable_XbCJSS5lZiJUPndf2SuMAA_R_e43dbE',
+  );
 
   runApp(
     MultiProvider(
@@ -49,7 +55,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void dispose() {
-    _authSub?.cancel(); // 3) widget kapanırsa dinlemeyi bırak
+    _authSub?.cancel();
     super.dispose();
   }
 

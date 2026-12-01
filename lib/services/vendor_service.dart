@@ -104,6 +104,80 @@ class VendorService {
     }
   }
 
+  static Future<Result<ProductModel>> createProduct({
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.post('/product', data: data, options: _auth);
+
+      if (response.data['success']) {
+        final ProductModel product = ProductModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(Exception('Body: ${e.response?.data}'));
+    }
+  }
+
+  static Future<Result<ProductImageModel>> addProductImage({
+    required String productId,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.post(
+        '/product/image/$productId',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final ProductImageModel image = ProductImageModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(image);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(Exception('Body: ${e.response?.data}'));
+    }
+  }
+
+  static Future<Result<List<ProductImageModel>>> updateProductImage({
+    required String productId,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.put(
+        '/product/image/$productId',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final List<dynamic> responseList = response.data['result'];
+
+        final List<ProductImageModel> images = responseList
+            .map(
+              (i) => ProductImageModel.fromJson(Map<String, dynamic>.from(i)),
+            )
+            .toList();
+
+        return Result.ok(images);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(Exception('Body: ${e.response?.data}'));
+    }
+  }
+
   static Future<Result<ProductModel>> updateProductInfo({
     required String id,
     required Object data,

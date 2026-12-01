@@ -14,6 +14,8 @@ class VendorProductProvider extends ChangeNotifier {
   SubcategoryModel? _subcategory;
   String? _errorMessage;
   bool _isLoading = false;
+  bool _isCreating = false;
+  bool _isAdding = false;
   bool _isUpdatingInfo = false;
 
   ProductModel? get product => _product;
@@ -24,6 +26,9 @@ class VendorProductProvider extends ChangeNotifier {
   SubcategoryModel? get subcategory => _subcategory;
   String? get errorMessage => _errorMessage;
   bool get isLoading => _isLoading;
+  bool get isCreating => _isCreating;
+
+  bool get isAdding => _isAdding;
   bool get isUpdatingInfo => _isUpdatingInfo;
 
   Future<void> _findCategories(
@@ -46,6 +51,7 @@ class VendorProductProvider extends ChangeNotifier {
 
   Future<void> fetchProducts(String storeId) async {
     _isLoading = true;
+    _errorMessage = null;
     _products = [];
     notifyListeners();
 
@@ -102,6 +108,67 @@ class VendorProductProvider extends ChangeNotifier {
         debugPrint(result.error.toString());
     }
 
+    notifyListeners();
+  }
+
+  Future<void> createProduct(String storeId, Object data) async {
+    _isCreating = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    final Result<ProductModel> result = await VendorService.createProduct(
+      data: data,
+    );
+
+    switch (result) {
+      case Ok<ProductModel>():
+        fetchProducts(storeId);
+      case Error<ProductModel>():
+        _errorMessage = result.error.toString();
+    }
+
+    _isCreating = false;
+    notifyListeners();
+  }
+
+  Future<void> addProductImage(String productId, Object data) async {
+    _isAdding = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    final Result<ProductImageModel> result =
+        await VendorService.addProductImage(productId: productId, data: data);
+
+    switch (result) {
+      case Ok<ProductImageModel>():
+        fetchProduct(productId);
+      case Error<ProductImageModel>():
+        _errorMessage = result.error.toString();
+    }
+
+    _isAdding = false;
+    notifyListeners();
+  }
+
+  Future<void> updateProductImages(String productId, Object data) async {
+    _isAdding = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    final Result<List<ProductImageModel>> result =
+        await VendorService.updateProductImage(
+          productId: productId,
+          data: data,
+        );
+
+    switch (result) {
+      case Ok<List<ProductImageModel>>():
+        fetchProduct(productId);
+      case Error<List<ProductImageModel>>():
+        _errorMessage = result.error.toString();
+    }
+
+    _isAdding = false;
     notifyListeners();
   }
 

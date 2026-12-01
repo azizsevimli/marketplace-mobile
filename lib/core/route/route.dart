@@ -17,6 +17,7 @@ import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/admin/admin_dashboard_screen.dart';
 import '../../screens/admin/admin_users_screen.dart';
+import '../../screens/vendor/new_product_screen.dart';
 import '../../screens/vendor/vendor_dashboard_screen.dart';
 import '../../screens/home_screen.dart';
 import '../../screens/vendor/vendor_products_screen.dart';
@@ -43,10 +44,18 @@ class AppRoute {
         },
       ),
       GoRoute(
+        path: '/vendor/product/new',
+        builder: (context, state) {
+          final Map<String, dynamic> data = state.extra as Map<String, dynamic>;
+          return NewProductScreen(storeId: data['storeId']);
+        },
+      ),
+      GoRoute(
         path: '/vendor/product/:id',
         builder: (context, state) {
           final String id = state.pathParameters['id']!;
-          return VendorProductDetailScreen(id: id);
+          final Map<String, dynamic> data = state.extra as Map<String, dynamic>;
+          return VendorProductDetailScreen(id: id, storeId: data['storeId']);
         },
       ),
       GoRoute(

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/providers/vendor_products_provider.dart';
@@ -6,13 +9,21 @@ import '../../widgets/admin/error_screen.dart';
 import '../../widgets/admin/loading_screen.dart';
 import '../../widgets/product_image_area.dart';
 import '../../widgets/vendor/change_category_dialog.dart';
+import '../../widgets/vendor/image_source_modal.dart';
+import '../../widgets/vendor/image_update_dialog.dart';
+import '../../widgets/vendor/new_image_dialog.dart';
 import '../../widgets/vendor/product_info_dialog.dart';
 import '../../widgets/vendor/product_price_dialog.dart';
 import '../../widgets/vendor/stock_dialog.dart';
 
 class VendorProductDetailScreen extends StatefulWidget {
   final String id;
-  const VendorProductDetailScreen({super.key, required this.id});
+  final String storeId;
+  const VendorProductDetailScreen({
+    super.key,
+    required this.id,
+    required this.storeId,
+  });
 
   @override
   State<VendorProductDetailScreen> createState() =>
@@ -20,13 +31,39 @@ class VendorProductDetailScreen extends StatefulWidget {
 }
 
 class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
-  String get id => widget.id;
+  String get productId => widget.id;
+  String get storeId => widget.storeId;
+
+  File? selectedImage;
+
+  Future<void> _pickNewImage(
+    ImageSource source,
+    BuildContext context,
+    int sortOrder,
+  ) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+    if (pickedFile != null) {
+      setState(() {
+        selectedImage = File(pickedFile.path);
+      });
+
+      if (!context.mounted) return;
+      await NewImageDialog.show(
+        context: context,
+        selectedImage: selectedImage!,
+        storeId: storeId,
+        productId: productId,
+        sortOrder: sortOrder,
+      );
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<VendorProductProvider>().fetchProduct(id);
+      context.read<VendorProductProvider>().fetchProduct(productId);
     });
   }
 
@@ -34,7 +71,7 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(id),
+        title: Text(productId),
         titleTextStyle: const TextStyle(fontSize: 16.0, color: Colors.black),
       ),
       body: _buildBody(),
@@ -50,13 +87,13 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
           if (provider.errorMessage != null) {
             return ErrorScreen(
               errorMessage: provider.errorMessage!,
-              onPressed: () => provider.fetchProduct(id),
+              onPressed: () => provider.fetchProduct(productId),
             );
           } else {
             if (provider.product == null) {
               return ErrorScreen(
                 errorMessage: 'Ürün bulunamadı',
-                onPressed: () => provider.fetchProduct(id),
+                onPressed: () => provider.fetchProduct(productId),
               );
             } else {
               return _buildContent(context, provider);
@@ -73,10 +110,51 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
       child: Column(
         children: [
           ProductImageArea(imageList: provider.images),
-          TextButton.icon(
-            onPressed: () {}, // TODO: resim güncelleme işlemi
-            icon: const Icon(Icons.edit_outlined),
-            label: const Text('Resimleri düzenle'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              if (provider.images.length < 6)
+                TextButton.icon(
+                  onPressed: () => ImageSourceModal.show(
+                    context: context,
+                    onImageFromGallery: () {
+                      Navigator.pop(context);
+                      _pickNewImage(
+                        ImageSource.gallery,
+                        context,
+                        provider.images.length,
+                      );
+                    },
+                    onImageFromCamera: () {
+                      Navigator.pop(context);
+                      _pickNewImage(
+                        ImageSource.camera,
+                        context,
+                        provider.images.length,
+                      );
+                    },
+                  ),
+                  icon: const Icon(Icons.add_rounded),
+                  label: const Text('Resim ekle'),
+                ),
+              TextButton.icon(
+                onPressed: () async {
+                  final saved = await ProductImagesDialog.show(
+                    context,
+                    images: provider.images,
+                    onSave: (ordered, removed) => provider.updateProductImages(
+                      productId,
+                      ProductImageChanges.from(ordered, removed).toJson(),
+                    ),
+                  );
+                  if (saved == true && context.mounted) {
+                    Navigator.pop(context);
+                  }
+                },
+                icon: const Icon(Icons.edit_outlined),
+                label: const Text('Resimleri düzenle'),
+              ),
+            ],
           ),
           Card(
             child: Padding(
@@ -89,7 +167,8 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
                     () => ProductInfoDialog.show(
                       context: context,
                       product: provider.product!,
-                      onSave: (data) => provider.updateProductInfo(id, data),
+                      onSave: (data) =>
+                          provider.updateProductInfo(productId, data),
                     ),
                   ),
                   _buildSubtitleRow('Başlık', provider.product!.title),
@@ -109,7 +188,7 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
                 children: [
                   _buildTitleRow(
                     'Stok Bilgileri',
-                    () => StockDialog.show(context: context, id: id),
+                    () => StockDialog.show(context: context, id: productId),
                   ),
                   _buildSubtitleRow(
                     'Stok (Adet)',
@@ -127,7 +206,10 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
                 children: [
                   _buildTitleRow(
                     'Kategori Bilgileri',
-                    () => CategoryChangeDialog.show(context: context, id: id),
+                    () => CategoryChangeDialog.show(
+                      context: context,
+                      id: productId,
+                    ),
                   ),
                   _buildSubtitleRow(
                     'Kategori',
@@ -151,7 +233,7 @@ class _VendorProductDetailScreenState extends State<VendorProductDetailScreen> {
                     'Fiyat Bilgileri',
                     () => ProductPriceDialog.show(
                       context: context,
-                      id: id,
+                      id: productId,
                       price: provider.product!.price,
                       discountPrice: provider.product!.discountPrice,
                     ),
