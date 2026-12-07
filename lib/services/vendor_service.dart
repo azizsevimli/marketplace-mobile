@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import '../core/network/dio_client.dart';
 import '../core/utils/result.dart';
 import '../models/category_model.dart';
+import '../models/order_item_model.dart';
 import '../models/product_model.dart';
 import '../models/vendor_stats_model.dart';
 
@@ -270,6 +271,81 @@ class VendorService {
         );
 
         return Result.ok(product);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<List<Map<String, dynamic>>>> getOrders({
+    required String id,
+  }) async {
+    try {
+      final response = await _dio.get('/vendor/orders/$id', options: _auth);
+
+      if (response.data['success']) {
+        final List<dynamic> responseList = response.data['result'];
+
+        final List<Map<String, dynamic>> orders = responseList
+            .map((i) => Map<String, dynamic>.from(i))
+            .toList();
+
+        return Result.ok(orders);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<List<OrderItemModel>>> getOrderItems({
+    required String orderId,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.get(
+        '/vendor/order/$orderId',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final List<dynamic> responseList = response.data['result'];
+
+        final List<OrderItemModel> orders = responseList
+            .map((i) => OrderItemModel.fromJson(Map<String, dynamic>.from(i)))
+            .toList();
+
+        return Result.ok(orders);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<List<OrderItemModel>>> updateOrderItems({
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        '/order-item/',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final List<dynamic> responseList = response.data['result'];
+
+        final List<OrderItemModel> orders = responseList
+            .map((i) => OrderItemModel.fromJson(Map<String, dynamic>.from(i)))
+            .toList();
+
+        return Result.ok(orders);
       } else {
         return Result.error(Exception('Hatalı sonuç'));
       }

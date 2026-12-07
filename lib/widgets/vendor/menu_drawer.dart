@@ -8,6 +8,7 @@ class VendorMenuDrawer extends StatelessWidget {
 
   List<({String title, String route})> get _menuList => [
     (title: 'Ürünler', route: '/vendor/products/$storeId'),
+    (title: 'Siparişler', route: '/vendor/orders/$storeId'),
   ];
 
   @override

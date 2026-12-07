@@ -179,7 +179,7 @@ class _VendorDashboardScreenState extends State<VendorDashboardScreen> {
                     ),
                   ],
                   buttonTitle: 'Siparişler',
-                  onPressed: () => context.push('/'),
+                  onPressed: () => context.push('/vendor/orders/$_storeId'),
                 ),
                 VendorDashboardCard(
                   title: 'Ürünler',

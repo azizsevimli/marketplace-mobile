@@ -20,6 +20,8 @@ import '../../screens/admin/admin_users_screen.dart';
 import '../../screens/vendor/new_product_screen.dart';
 import '../../screens/vendor/vendor_dashboard_screen.dart';
 import '../../screens/home_screen.dart';
+import '../../screens/vendor/vendor_order_detail_screen.dart';
+import '../../screens/vendor/vendor_orders_screen.dart';
 import '../../screens/vendor/vendor_products_screen.dart';
 
 class AppRoute {
@@ -56,6 +58,24 @@ class AppRoute {
           final String id = state.pathParameters['id']!;
           final Map<String, dynamic> data = state.extra as Map<String, dynamic>;
           return VendorProductDetailScreen(id: id, storeId: data['storeId']);
+        },
+      ),
+      GoRoute(
+        path: '/vendor/orders/:storeId',
+        builder: (context, state) {
+          final String storeId = state.pathParameters['storeId']!;
+          return VendorOrdersScreen(storeId: storeId);
+        },
+      ),
+      GoRoute(
+        path: '/vendor/order/:orderId',
+        builder: (context, state) {
+          final String orderId = state.pathParameters['orderId']!;
+          final Map<String, dynamic> data = state.extra as Map<String, dynamic>;
+          return VendorOrderDetailScreen(
+            orderId: orderId,
+            storeId: data['storeId'],
+          );
         },
       ),
       GoRoute(
