@@ -59,7 +59,7 @@ class _AdminVendorsScreenState extends State<AdminVendorsScreen> {
             itemBuilder: (context, index) {
               VendorModel vendor = provider.vendors[index];
               return ListTile(
-                leading: _buildLeading(vendor.status),
+                leading: _buildLeading(vendor.status!),
                 title: Text('${vendor.firstName} ${vendor.lastName}'),
                 subtitle: Text(vendor.email),
                 trailing: const Icon(Icons.arrow_forward_ios),

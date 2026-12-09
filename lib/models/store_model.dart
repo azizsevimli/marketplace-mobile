@@ -1,7 +1,7 @@
 class StoreModel {
   final String id;
   final String vendorId;
-  final String vendorFullName;
+  final String? vendorFullName;
   final String name;
   final String slug;
   final String description;
@@ -16,7 +16,7 @@ class StoreModel {
   const StoreModel({
     required this.id,
     required this.vendorId,
-    required this.vendorFullName,
+    this.vendorFullName,
     required this.name,
     required this.slug,
     required this.description,

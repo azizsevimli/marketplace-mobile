@@ -5,6 +5,8 @@ import '../core/utils/result.dart';
 import '../models/category_model.dart';
 import '../models/order_item_model.dart';
 import '../models/product_model.dart';
+import '../models/store_model.dart';
+import '../models/vendor_model.dart';
 import '../models/vendor_stats_model.dart';
 
 class VendorService {
@@ -18,6 +20,82 @@ class VendorService {
       if (response.data['success']) {
         final String storeId = response.data['result']['id'];
         return Result.ok(storeId);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<VendorModel>> getVendorProfile() async {
+    try {
+      final response = await _dio.get('/vendor/profile', options: _auth);
+
+      if (response.data['success']) {
+        final VendorModel vendor = VendorModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(vendor);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<VendorModel>> updateVendorProfile(Object data) async {
+    try {
+      final response = await _dio.patch(
+        '/vendor/profile',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final VendorModel vendor = VendorModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(vendor);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<StoreModel>> getStoreProfile() async {
+    try {
+      final response = await _dio.get('/vendor/store', options: _auth);
+
+      if (response.data['success']) {
+        final StoreModel store = StoreModel.fromJson(response.data['result']);
+
+        return Result.ok(store);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<StoreModel>> updateStoreProfile(Object data) async {
+    try {
+      final response = await _dio.patch(
+        '/store/my/update',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final StoreModel store = StoreModel.fromJson(response.data['result']);
+
+        return Result.ok(store);
       } else {
         return Result.error(Exception('Hatalı sonuç'));
       }
@@ -333,7 +411,7 @@ class VendorService {
   }) async {
     try {
       final response = await _dio.patch(
-        '/order-item/',
+        '/order-item',
         data: data,
         options: _auth,
       );

@@ -18,11 +18,13 @@ import '../../screens/auth/register_screen.dart';
 import '../../screens/admin/admin_dashboard_screen.dart';
 import '../../screens/admin/admin_users_screen.dart';
 import '../../screens/vendor/new_product_screen.dart';
+import '../../screens/vendor/store_edit_screen.dart';
 import '../../screens/vendor/vendor_dashboard_screen.dart';
 import '../../screens/home_screen.dart';
 import '../../screens/vendor/vendor_order_detail_screen.dart';
 import '../../screens/vendor/vendor_orders_screen.dart';
 import '../../screens/vendor/vendor_products_screen.dart';
+import '../../screens/vendor/vendor_profile_screen.dart';
 
 class AppRoute {
   static final GoRouter routes = GoRouter(
@@ -76,6 +78,20 @@ class AppRoute {
             orderId: orderId,
             storeId: data['storeId'],
           );
+        },
+      ),
+      GoRoute(
+        path: '/vendor/profile/:storeId',
+        builder: (context, state) {
+          final String storeId = state.pathParameters['storeId']!;
+          return VendorProfileScreen(storeId: storeId);
+        },
+      ),
+      GoRoute(
+        path: '/vendor/store-edit/:storeId',
+        builder: (context, state) {
+          final String storeId = state.pathParameters['storeId']!;
+          return StoreEditScreen(storeId: storeId);
         },
       ),
       GoRoute(
