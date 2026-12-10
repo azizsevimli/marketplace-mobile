@@ -7,6 +7,7 @@ import '../models/order_item_model.dart';
 import '../models/product_model.dart';
 import '../models/store_model.dart';
 import '../models/vendor_model.dart';
+import '../models/vendor_sales_stats_model.dart';
 import '../models/vendor_stats_model.dart';
 
 class VendorService {
@@ -424,6 +425,31 @@ class VendorService {
             .toList();
 
         return Result.ok(orders);
+      } else {
+        return Result.error(Exception('Hatalı sonuç'));
+      }
+    } on DioException catch (e) {
+      return Result.error(e);
+    }
+  }
+
+  static Future<Result<VendorSalesStatsModel>> getSalesStats({
+    required String storeId,
+    required Object data,
+  }) async {
+    try {
+      final response = await _dio.get(
+        '/stats/stores/$storeId/sales',
+        data: data,
+        options: _auth,
+      );
+
+      if (response.data['success']) {
+        final VendorSalesStatsModel product = VendorSalesStatsModel.fromJson(
+          response.data['result'],
+        );
+
+        return Result.ok(product);
       } else {
         return Result.error(Exception('Hatalı sonuç'));
       }

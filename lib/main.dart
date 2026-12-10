@@ -11,6 +11,7 @@ import 'core/providers/admin_users_provider.dart';
 import 'core/providers/category_provider.dart';
 import 'core/providers/vendor_products_provider.dart';
 import 'core/providers/vendor_profile_provider.dart';
+import 'core/providers/vendor_stats_provider.dart';
 import 'core/route/route.dart';
 import 'core/theme/theme.dart';
 
@@ -31,6 +32,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => AdminProductProvider()),
         ChangeNotifierProvider(create: (_) => VendorProductProvider()),
         ChangeNotifierProvider(create: (_) => VendorProfileProvider()),
+        ChangeNotifierProvider(create: (_) => VendorStatsProvider()),
       ],
       child: const MyApp(),
     ),

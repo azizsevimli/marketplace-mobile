@@ -10,6 +10,7 @@ class VendorMenuDrawer extends StatelessWidget {
     (title: 'Ürünler', route: '/vendor/products/$storeId'),
     (title: 'Siparişler', route: '/vendor/orders/$storeId'),
     (title: 'Profil', route: '/vendor/profile/$storeId'),
+    (title: 'İstatistikler', route: '/vendor/stats/$storeId'),
   ];
 
   @override

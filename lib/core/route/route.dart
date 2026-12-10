@@ -25,6 +25,7 @@ import '../../screens/vendor/vendor_order_detail_screen.dart';
 import '../../screens/vendor/vendor_orders_screen.dart';
 import '../../screens/vendor/vendor_products_screen.dart';
 import '../../screens/vendor/vendor_profile_screen.dart';
+import '../../screens/vendor/vendor_stats_screen.dart';
 
 class AppRoute {
   static final GoRouter routes = GoRouter(
@@ -92,6 +93,13 @@ class AppRoute {
         builder: (context, state) {
           final String storeId = state.pathParameters['storeId']!;
           return StoreEditScreen(storeId: storeId);
+        },
+      ),
+      GoRoute(
+        path: '/vendor/stats/:storeId',
+        builder: (context, state) {
+          final String storeId = state.pathParameters['storeId']!;
+          return VendorStatsScreen(storeId: storeId);
         },
       ),
       GoRoute(
