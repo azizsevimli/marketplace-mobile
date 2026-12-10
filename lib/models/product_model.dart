@@ -82,6 +82,7 @@ class ProductImageModel {
   String? productId;
   final String imageUrl;
   final int sortOrder;
+  final String supaPath;
   DateTime? createdAt;
   DateTime? updatedAt;
 
@@ -90,6 +91,7 @@ class ProductImageModel {
     this.productId,
     required this.imageUrl,
     required this.sortOrder,
+    required this.supaPath,
     this.createdAt,
     this.updatedAt,
   });
@@ -98,8 +100,9 @@ class ProductImageModel {
     return ProductImageModel(
       id: json['id'],
       productId: json['product_id'],
-      imageUrl: json['imageUrl'],
-      sortOrder: json['sortOrder'],
+      imageUrl: json['image_url'],
+      sortOrder: json['sort_order'],
+      supaPath: json['supa_path'],
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'])
           : null,

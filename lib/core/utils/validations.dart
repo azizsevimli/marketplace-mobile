@@ -44,4 +44,40 @@ class Validations {
 
     return null;
   }
+
+  static String? validateInteger(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Bu alan boş bırakılamaz';
+    }
+
+    final int? val = int.tryParse(value.trim());
+
+    if (val == null) {
+      return 'Bu alana sadece sayı girişi yapılabilir';
+    } else {
+      if (val < 0) {
+        return 'Sayı 0 \'dan büyük olmalıdır';
+      }
+    }
+
+    return null;
+  }
+
+  static String? validateDouble(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Bu alan boş bırakılamaz';
+    }
+
+    final double? val = double.tryParse(value.trim());
+
+    if (val == null) {
+      return 'Bu alana sadece ondalıklı sayı girişi yapılabilir';
+    } else {
+      if (val < 0) {
+        return 'Sayı 0 \'dan büyük olmalıdır';
+      }
+    }
+
+    return null;
+  }
 }

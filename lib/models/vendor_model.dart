@@ -9,7 +9,7 @@ class VendorModel {
   final String role;
   final DateTime createdAt;
   final DateTime updatedAt;
-  final VendorStatus status;
+  final VendorStatus? status;
   final String? rejectedMessage;
 
   VendorModel({
@@ -21,7 +21,7 @@ class VendorModel {
     required this.role,
     required this.createdAt,
     required this.updatedAt,
-    required this.status,
+    this.status,
     this.rejectedMessage,
   });
 
@@ -50,7 +50,7 @@ class VendorModel {
       'role': role,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
-      'status': status.value,
+      'status': status!.value,
       'rejected_message': rejectedMessage,
     };
   }

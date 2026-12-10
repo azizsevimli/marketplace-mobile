@@ -13,11 +13,15 @@ enum VendorStatus {
   final String value;
   final String label;
 
-  static VendorStatus fromApi(String apiValue) {
-    for (final status in values) {
-      if (status.value == apiValue) return status;
+  static VendorStatus fromApi(String? apiValue) {
+    if (apiValue != null) {
+      for (final status in values) {
+        if (status.value == apiValue) return status;
+      }
+      throw FormatException('Bilinmeyen ürün durumu: $apiValue');
+    } else {
+      return VendorStatus.pending;
     }
-    throw FormatException('Bilinmeyen ürün durumu: $apiValue');
   }
 
   static final List<VendorStatusEntry> entries =
